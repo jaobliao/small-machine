@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Box Making Machines - Professional Catalog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header .subtitle {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .header .highlight {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+        }
+        
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .price-tag {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .media-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .image-container, .video-container {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .video-frame {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 15px;
+        }
+        
+        .product-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .features-list li {
+            padding: 5px 0;
+            color: #666;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+        
+        .specs-table th, .specs-table td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .specs-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .terms-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .terms-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .term-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 4px solid #3498db;
+        }
+        
+        .term-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .term-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .contact-section {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-title {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .contact-phone {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #f39c12;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .media-container {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .terms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏭 Premium Box Making Machines</h1>
+            <p class="subtitle">Professional Equipment for Luxury Packaging Manufacturing</p>
+            <p class="highlight">Elevate Your Packaging Game with Industry-Leading Technology</p>
+        </div>
+        
+        <div class="industry-trends-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 20px; margin: 40px 0; border-radius: 15px; color: white;">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 2.2em; color: #fff;">🚀 Industry Trends & Market Insights 2024-2025</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 30px;">
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #FFD700; margin-bottom: 15px;">📈 Market Growth</h3>
+                    <p style="margin: 0; line-height: 1.6;">The luxury rigid box market is projected to grow from <strong>$4.28 billion in 2024</strong> to <strong>$6.20 billion by 2034</strong>, with a CAGR of 3.8%. Consumer goods segment leads with 32.7% market share.</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #FFD700; margin-bottom: 15px;">🌱 Sustainability Focus</h3>
+                    <p style="margin: 0; line-height: 1.6;">Paper and paperboard materials dominate with <strong>66.7% market share</strong>, growing at 4.1% annually. Eco-friendly solutions using 80% less glue are revolutionizing production.</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #FFD700; margin-bottom: 15px;">🧲 Premium Features</h3>
+                    <p style="margin: 0; line-height: 1.6;">Magnetic closures lead with <strong>45% market share</strong> in 2024. Two-piece boxes account for 31.4% of luxury packaging, preferred for customization and premium feel.</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #FFD700; margin-bottom: 15px;">🤖 Automation Revolution</h3>
+                    <p style="margin: 0; line-height: 1.6;">Advanced automation enhances productivity and precision. Digital machines enable embossed papers with distinctive "puffy touch" effects, creating premium unboxing experiences.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px);">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">🎯 Key Market Drivers</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+                    <span style="background: rgba(76, 175, 80, 0.8); padding: 8px 16px; border-radius: 20px; font-weight: bold;">E-commerce Boom</span>
+                    <span style="background: rgba(76, 175, 80, 0.8); padding: 8px 16px; border-radius: 20px; font-weight: bold;">Rising Disposable Income</span>
+                    <span style="background: rgba(76, 175, 80, 0.8); padding: 8px 16px; border-radius: 20px; font-weight: bold;">Premium Brand Experience</span>
+                    <span style="background: rgba(76, 175, 80, 0.8); padding: 8px 16px; border-radius: 20px; font-weight: bold;">Sustainable Packaging</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="products-grid">
+            <!-- Product 1: Thumb Cutter -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">📦 Thumb Cutter for Rigid Box</h3>
+                    <div class="price-tag">US$990</div>
+                </div>
+                <div class="media-container">
+                    <div class="image-container">
+                        <img src="https://postpressmachines.com/wp-content/uploads/2020/12/thumb-cutter-1024x765.png" alt="Thumb Cutter Machine" class="product-image">
+                    </div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/nxpXMq5p09M" class="video-frame" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="product-description">
+                    Professional thumb cutter designed for creating precise indentations on rigid box spines. Essential for premium packaging that requires easy-open functionality while maintaining elegant aesthetics.
+                </p>
+                <ul class="features-list">
+                    <li>Precise cutting mechanism for professional results</li>
+                    <li>Suitable for various box sizes and styles</li>
+                    <li>High-speed operation: 30pcs/min</li>
+                    <li>Customizable blade diameter (20mm standard)</li>
+                </ul>
+                <table class="specs-table">
+                    <tr><th>Model</th><td>Ky-600T</td></tr>
+                    <tr><th>Box Width</th><td>22-320mm</td></tr>
+                    <tr><th>Cardboard Thickness</th><td>1-4mm</td></tr>
+                    <tr><th>Dimensions</th><td>600×320×180mm</td></tr>
+                </table>
+            </div>
+            
+            <!-- Product 2: Hot Glue Machine -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">🔥 Mini Handheld Hot Glue Machine</h3>
+                    <div class="price-tag">US$980</div>
+                </div>
+                <div class="media-container">
+                    <div class="image-container">
+                        <img src="https://postpressmachines.com/wp-content/uploads/2024/04/pic5-1024x802.jpg" alt="Hot Glue Machine" class="product-image">
+                    </div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/6dfhLm_A4gc" class="video-frame" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="product-description">
+                    Compact and portable hot glue solution perfect for precision bonding in luxury box assembly. Ideal for detailed work and small-scale production with professional-grade results.
+                </p>
+                <ul class="features-list">
+                    <li>Portable design for versatile applications</li>
+                    <li>Multiple glue stick sizes (3mm-20mm)</li>
+                    <li>Variable tank capacity (100ml-150ml)</li>
+                    <li>Perfect for crafting and precision work</li>
+                </ul>
+            </div>
+            
+            <!-- Product 3: Magnet Separator -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">🧲 Magnet Separator for Closure Boxes</h3>
+                    <div class="price-tag">US$880</div>
+                </div>
+                <div class="media-container">
+                    <div class="image-container">
+                        <img src="https://postpressmachines.com/wp-content/uploads/2023/02/Magnet-separator1-1024x843.jpg" alt="Magnet Separator" class="product-image">
+                    </div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/vYDPvteLTJM" class="video-frame" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="product-description">
+                    Specialized tool for efficiently separating magnets used in premium magnetic closure boxes. Essential for high-volume production of luxury packaging with magnetic closures.
+                </p>
+                <ul class="features-list">
+                    <li>Handles various magnet shapes and sizes</li>
+                    <li>High-speed separation: 60pcs/min</li>
+                    <li>Compact desktop design</li>
+                    <li>Supports magnets 3-20mm diameter</li>
+                </ul>
+                <table class="specs-table">
+                    <tr><th>Model</th><td>Ky-20A</td></tr>
+                    <tr><th>Magnet Thickness</th><td>Within 10mm</td></tr>
+                    <tr><th>Magnet Diameter</th><td>3-20mm</td></tr>
+                    <tr><th>Dimensions</th><td>230×160×170mm</td></tr>
+                </table>
+            </div>
+            
+            <!-- Product 4: Box Edge Wrapping Machine -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">📐 Box Edge Inner Wrapping Machine</h3>
+                    <div class="price-tag">US$980</div>
+                </div>
+                <div class="media-container">
+                    <div class="image-container">
+                        <img src="https://postpressmachines.com/wp-content/uploads/2025/06/Aperture-Wrapper-for-Rigid-Box.png" alt="Edge Wrapping Machine" class="product-image">
+                    </div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/76ttzINSH3o" class="video-frame" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="product-description">
+                    Advanced aperture wrapper designed for creating precision window cutouts in rigid boxes. Perfect for cosmetics, jewelry, and electronics packaging requiring product visibility.
+                </p>
+                <ul class="features-list">
+                    <li>Precision window placement (±0.5mm accuracy)</li>
+                    <li>Multiple window shapes supported</li>
+                    <li>Production speed: 15-25 boxes/minute</li>
+                    <li>Intuitive touchscreen interface</li>
+                </ul>
+                <table class="specs-table">
+                    <tr><th>Max Window Size</th><td>300×300mm</td></tr>
+                    <tr><th>Min Window Size</th><td>35×90mm</td></tr>
+                    <tr><th>Folding Range</th><td>0-200mm</td></tr>
+                    <tr><th>Dimensions</th><td>360×360×330mm</td></tr>
+                </table>
+            </div>
+            
+            <!-- Product 5: V-Groove Tool -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">⚡ Manual V-Groove Machine</h3>
+                    <div class="price-tag">US$780</div>
+                </div>
+                <div class="media-container">
+                    <div class="image-container">
+                        <img src="https://postpressmachines.com/wp-content/uploads/2020/12/simpe-groove-machine1-1024x896.jpg" alt="V-Groove Machine" class="product-image">
+                    </div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/GDkMns08w8Q" class="video-frame" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="product-description">
+                    Essential grooving machine for creating precise fold lines in rigid box manufacturing. Ensures perfect corners and professional finish for high-end packaging applications.
+                </p>
+                <ul class="features-list">
+                    <li>Ideal for rigid box preparation</li>
+                    <li>Works with various board types</li>
+                    <li>Adjustable groove angles (80°-140°)</li>
+                    <li>Handles 0.5mm-5mm thickness</li>
+                </ul>
+                <table class="specs-table">
+                    <tr><th>Model</th><td>Ky-52G</td></tr>
+                    <tr><th>Max Groove Length</th><td>52cm</td></tr>
+                    <tr><th>Dimensions</th><td>60×40×30cm</td></tr>
+                    <tr><th>Weight</th><td>50Kg</td></tr>
+                </table>
+            </div>
+            
+            <!-- Product 6: Carton Stripper -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">🔧 Carton Waste Stripper</h3>
+                    <div class="price-tag">US$880</div>
+                </div>
+                <div class="media-container">
+                    <div class="image-container">
+                        <img src="https://postpressmachines.com/wp-content/uploads/2020/12/waste-stripping-machine.jpg" alt="Waste Stripper" class="product-image">
+                    </div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/l8jDw-TPYFc" class="video-frame" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="product-description">
+                    High-efficiency waste stripping machine that removes excess material 10x faster than manual methods. Essential for maintaining clean edges and professional appearance.
+                </p>
+                <ul class="features-list">
+                    <li>10x faster than manual stripping</li>
+                    <li>German pneumatic motor (800W)</li>
+                    <li>Handles 150GSM-1000GSM materials</li>
+                    <li>Compact and lightweight design</li>
+                </ul>
+                <table class="specs-table">
+                    <tr><th>Model</th><td>Ky-680</td></tr>
+                    <tr><th>Paper Weight</th><td>150-1000GSM</td></tr>
+                    <tr><th>Frequency</th><td>3000 RPM</td></tr>
+                    <tr><th>Weight</th><td>4Kg</td></tr>
+                </table>
+            </div>
+            
+            <!-- Product 7: Rigid Box Making Machine -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">🏭 Rigid Box Making Machine</h3>
+                    <div class="price-tag">US$1,100</div>
+                </div>
+                <div class="media-container">
+                    <div class="image-container">
+                        <img src="https://postpressmachines.com/wp-content/uploads/2020/12/boxes-press-machine.jpg" alt="Box Making Machine" class="product-image">
+                    </div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/XwiO6R55HJ4" class="video-frame" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="product-description">
+                    Professional box press machine for creating high-quality rigid boxes. Perfect for luxury packaging production with consistent quality and increased efficiency over manual processes.
+                </p>
+                <ul class="features-list">
+                    <li>No wrinkles or bubbles on covering paper</li>
+                    <li>Higher production efficiency</li>
+                    <li>Suitable for various luxury box types</li>
+                    <li>Professional-grade construction</li>
+                </ul>
+                <table class="specs-table">
+                    <tr><th>Model</th><td>Ky-360</td></tr>
+                    <tr><th>Max Box Size</th><td>360×500×100mm</td></tr>
+                    <tr><th>Min Box Size</th><td>100×80×15mm</td></tr>
+                    <tr><th>Speed</th><td>20-40pcs/min</td></tr>
+                </table>
+            </div>
+            
+            <!-- Product 8: Box Taping Machine -->
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">📦 Box Staying Machine</h3>
+                    <div class="price-tag">US$1,250</div>
+                </div>
+                <div class="media-container">
+                    <div class="image-container">
+                        <img src="https://postpressmachines.com/wp-content/uploads/2020/12/taping-machine-1-798x1024.jpg" alt="Box Staying Machine" class="product-image">
+                    </div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/BvNrv-is6fw" class="video-frame" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="product-description">
+                    Semi-automatic machine for applying pre-glued paper strips to box edges. Ensures proper positioning for covering and provides additional structural strength to premium boxes.
+                </p>
+                <ul class="features-list">
+                    <li>Temperature-controlled pressing device</li>
+                    <li>Adjustable tape length (5mm-35mm)</li>
+                    <li>Environmental hot-melt adhesive</li>
+                    <li>Computer-controlled operations</li>
+                </ul>
+                <table class="specs-table">
+                    <tr><th>Model</th><td>Ky-40</td></tr>
+                    <tr><th>Min Case Size</th><td>40×40×10mm</td></tr>
+                    <tr><th>Speed</th><td>50pcs/min</td></tr>
+                    <tr><th>Dimensions</th><td>800×500×1400mm</td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="terms-section">
+            <h2 class="terms-title">💼 Trading Terms & Conditions</h2>
+            <div class="terms-grid">
+                <div class="term-item">
+                    <div class="term-icon">💰</div>
+                    <div class="term-title">Payment Terms</div>
+                    <div>Full payment required before shipment</div>
+                </div>
+                <div class="term-item">
+                    <div class="term-icon">🏭</div>
+                    <div class="term-title">Pricing</div>
+                    <div>Factory direct prices - No middleman markup</div>
+                </div>
+                <div class="term-item">
+                    <div class="term-icon">🚚</div>
+                    <div class="term-title">Delivery</div>
+                    <div>5 days manufacturing & shipping time</div>
+                </div>
+                <div class="term-item">
+                    <div class="term-icon">🛡️</div>
+                    <div class="term-title">Warranty</div>
+                    <div>1 Year comprehensive warranty coverage</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <h2 class="contact-title">📞 Ready to Elevate Your Packaging?</h2>
+            <p>Contact our specialists for personalized consultation and technical support</p>
+            <div class="contact-phone">📱 +86 13809820550</div>
+            <div style="margin-top: 15px;">
+                <p style="margin-bottom: 10px; opacity: 0.9;">Professional installation, training, and ongoing support included</p>
+                <p style="margin: 0; opacity: 0.9;">🌐 Visit our website: <a href="https://postpressmachines.com/" target="_blank" style="color: #4CAF50; text-decoration: none; font-weight: bold;">postpressmachines.com</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
